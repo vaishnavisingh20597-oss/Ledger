@@ -4,3 +4,5 @@ scipy
 scikit-learn
 pypdf
 pytest
+sentence-transformers
+pymupdf4llm
