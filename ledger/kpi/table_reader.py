@@ -2,7 +2,8 @@ import re
 
 from ledger.kpi.parsing import parse_number
 
-YEAR_PATTERN = re.compile(r"20\d{2}")
+# A year alone ("2024") or a full date ("September 28, 2024")
+YEAR_PATTERN = re.compile(r"(?:[A-Z][a-z]+\s+\d{1,2},\s*)?(20\d{2})")
 
 
 def split_cells(row):
@@ -24,11 +25,11 @@ def read_table_rows(units):
             continue
 
         cells = split_cells(unit)
-        header_years = {
-            index: int(cell)
-            for index, cell in enumerate(cells)
-            if YEAR_PATTERN.fullmatch(cell)
-        }
+        header_years = {}
+        for index, cell in enumerate(cells):
+            match = YEAR_PATTERN.fullmatch(cell)
+            if match:
+                header_years[index] = int(match.group(1))
         if header_years:
             year_columns = header_years
             continue

@@ -26,3 +26,16 @@ def test_latest_header_wins():
 
 def test_prose_is_ignored():
     assert read_table_rows([HEADER, "Sales grew in 2024."]) == []
+
+def test_full_date_headers_are_recognised():
+    old_header = "|Item|Rate|Impact|**2024**|**2023**|"
+    date_header = "||**September 28,** **2024**|**September 30,** **2023**|**September 24,** **2022**|"
+    row = "|Net income|93,736|96,995|99,803|"
+
+    rows = read_table_rows([old_header, date_header, row])
+
+    assert [(r["year"], r["value"]) for r in rows] == [
+        (2024, 93736.0),
+        (2023, 96995.0),
+        (2022, 99803.0),
+    ]
