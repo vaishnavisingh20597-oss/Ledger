@@ -4,9 +4,9 @@ A free, local prototype that extracts financial KPIs from an annual report
 and answers questions about it. Tested only on Apple's 2024 10-K.
 
 ## How it works
-PDF -> Markdown -> semantic chunks -> search -> local LLM
-Tables -> six KPIs -> SQLite
-Flask serves a REST API and a dashboard.
+- **Questions:** PDF -> Markdown -> semantic chunks -> search -> local LLM
+- **KPIs:** PDF -> Markdown -> tables -> six KPIs -> SQLite
+- **Interface:** Flask serves a REST API and a dashboard
 
 Simple KPI questions are answered from the database. Other questions use
 retrieved passages and a local model (Ollama). If the model request fails,
