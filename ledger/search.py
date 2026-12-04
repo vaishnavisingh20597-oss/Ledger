@@ -13,6 +13,16 @@ def model_embed(texts):
         _model = SentenceTransformer(MODEL_NAME)
     return _model.encode(texts)
 
+def cached_embedder(chunks, embed=model_embed):
+    """Embed the chunks once and reuse the vectors for later searches."""
+    chunk_vectors = embed(chunks)
+
+    def embed_with_cache(texts):
+        if texts == chunks:
+            return chunk_vectors
+        return embed(texts)
+
+    return embed_with_cache
 
 def normalise(vectors):
     """Scale each vector to length 1, leaving zero vectors as zero."""

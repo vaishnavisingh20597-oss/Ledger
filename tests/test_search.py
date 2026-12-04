@@ -1,6 +1,6 @@
 import numpy as np
 
-from ledger.search import search
+from ledger.search import cached_embedder, search
 
 
 def fake_embed(texts):
@@ -28,3 +28,16 @@ def test_scores_are_sorted():
 def test_empty_input_gives_no_results():
     assert search("sales", [], fake_embed) == []
     assert search("   ", CHUNKS, fake_embed) == []
+def test_chunks_are_embedded_only_once():
+    calls = []
+
+    def counting_embed(texts):
+        calls.append(len(texts))
+        return fake_embed(texts)
+
+    embed = cached_embedder(CHUNKS, counting_embed)
+    first = search("sales", CHUNKS, embed)
+    search("risk", CHUNKS, embed)
+
+    assert first[0][0] == "Net sales grew."
+    assert calls == [3, 1, 1]
