@@ -37,3 +37,11 @@ def test_bad_questions_are_rejected(tmp_path):
     client = make_client(tmp_path)
     for body in [{}, {"question": "  "}, {"question": 5}, {"question": "a" * 501}, []]:
         assert client.post("/api/ask", json=body).status_code == 400
+def test_dashboard_page_is_served(tmp_path):
+    response = make_client(tmp_path).get("/")
+    page = response.get_data(as_text=True)
+
+    assert response.status_code == 200
+    assert "Ledger" in page
+    assert 'id="kpi-table"' in page
+    assert 'id="question"' in page

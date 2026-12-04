@@ -1,7 +1,7 @@
 import logging
 import time
 
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, render_template, request
 
 from ledger.database import get_kpis
 from ledger.rag import answer_question
@@ -11,7 +11,11 @@ MAX_QUESTION_LENGTH = 500
 
 def create_app(db_path, chunks, ask=answer_question, company="Apple"):
     app = Flask(__name__)
-
+    @app.get("/")
+    def dashboard():
+        return render_template(
+            "dashboard.html", company=company, kpis=get_kpis(db_path, company)
+        )
     @app.get("/health")
     def health():
         return jsonify({"status": "ok"})
