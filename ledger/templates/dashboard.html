@@ -26,5 +26,20 @@
     <input id="question" name="question" size="60" maxlength="500" required>
     <button type="submit">Ask</button>
   </form>
+    {% if error %}
+  <p><strong>Error:</strong> {{ error }}</p>
+  {% endif %}
+
+  {% if result %}
+  <h3>{{ question }}</h3>
+  <p style="white-space: pre-wrap">{{ result.answer }}</p>
+  <p>Source: {{ result.source }}</p>
+  {% for passage in result.passages %}
+  <details>
+    <summary>Passage {{ loop.index }}</summary>
+    <p style="white-space: pre-wrap">{{ passage }}</p>
+  </details>
+  {% endfor %}
+  {% endif %}
 </body>
 </html>

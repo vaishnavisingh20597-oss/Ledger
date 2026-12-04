@@ -45,3 +45,18 @@ def test_dashboard_page_is_served(tmp_path):
     assert "Ledger" in page
     assert 'id="kpi-table"' in page
     assert 'id="question"' in page
+def test_form_question_shows_answer_and_source(tmp_path):
+    client = make_client(tmp_path)
+    response = client.post("/", data={"question": "risks?"})
+    page = response.get_data(as_text=True)
+
+    assert response.status_code == 200
+    assert "Fake answer" in page
+    assert "Source: llm" in page
+    assert "Some passage" in page
+
+
+def test_blank_form_question_shows_error(tmp_path):
+    response = make_client(tmp_path).post("/", data={"question": "   "})
+    assert response.status_code == 400
+    assert "question is required" in response.get_data(as_text=True)
